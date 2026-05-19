@@ -46,7 +46,8 @@ object Defaults {
             hashMap[ProjectKeys.KEY_NAVIGATION] = ProjectKeys.NAVIGATION_BOTH
             hashMap[ProjectKeys.KEY_EXTERNAL_APP_RECORDING] = false
             // map_preferences.xml
-            hashMap[ProjectKeys.KEY_BASEMAP_SOURCE] = ProjectKeys.BASEMAP_SOURCE_GOOGLE
+            //hashMap[ProjectKeys.KEY_BASEMAP_SOURCE] = ProjectKeys.BASEMAP_SOURCE_GOOGLE
+            hashMap[ProjectKeys.KEY_BASEMAP_SOURCE] = "esri"
             hashMap[ProjectKeys.KEY_CARTO_MAP_STYLE] = "positron"
             hashMap[ProjectKeys.KEY_USGS_MAP_STYLE] = "topographic"
             hashMap[ProjectKeys.KEY_GOOGLE_MAP_STYLE] = GoogleMap.MAP_TYPE_NORMAL.toString()

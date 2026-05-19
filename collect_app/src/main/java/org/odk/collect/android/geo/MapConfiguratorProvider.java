@@ -32,6 +32,7 @@ import java.util.ArrayList;
 public class MapConfiguratorProvider {
 
     private static SourceOption[] sourceOptions;
+    private static final String ESRI_ATTRIBUTION = "Tiles © Esri — Source: Esri, USGS, NOAA";
     private static final String USGS_URL_BASE =
         "https://basemap.nationalmap.gov/arcgis/rest/services";
     private static final String OSM_COPYRIGHT = "© OpenStreetMap contributors";
@@ -69,6 +70,16 @@ public class MapConfiguratorProvider {
             ));
         }
 
+
+        sourceOptions.add(new SourceOption("esri", org.odk.collect.strings.R.string.satellite,
+                new OsmDroidMapConfigurator(
+                        new WebMapService(
+                                "ESRI Satellite", 0, 19, 256, ESRI_ATTRIBUTION,
+                                "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"
+                        )
+                )
+        ));
+
         sourceOptions.add(new SourceOption(BASEMAP_SOURCE_OSM, org.odk.collect.strings.R.string.basemap_source_osm,
                 new OsmDroidMapConfigurator(
                         new WebMapService(
@@ -77,6 +88,7 @@ public class MapConfiguratorProvider {
                         )
                 )
         ));
+
         sourceOptions.add(new SourceOption(BASEMAP_SOURCE_USGS, org.odk.collect.strings.R.string.basemap_source_usgs,
                 new OsmDroidMapConfigurator(
                         KEY_USGS_MAP_STYLE, org.odk.collect.strings.R.string.basemap_source_usgs,

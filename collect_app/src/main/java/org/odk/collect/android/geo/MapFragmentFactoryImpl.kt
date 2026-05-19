@@ -16,10 +16,12 @@ class MapFragmentFactoryImpl(private val settingsProvider: SettingsProvider) : M
 
     override fun createMapFragment(): MapFragment {
         val settings = settingsProvider.getUnprotectedSettings()
+        val basemapSource = settings.getString(KEY_BASEMAP_SOURCE)
 
         return when {
-            isBasemapOSM(settings.getString(KEY_BASEMAP_SOURCE)) -> OsmDroidMapFragment()
-            settings.getString(KEY_BASEMAP_SOURCE) == BASEMAP_SOURCE_MAPBOX -> MapboxClassInstanceCreator.createMapboxMapFragment()
+            basemapSource == "esri" -> OsmDroidMapFragment()
+            isBasemapOSM(basemapSource) -> OsmDroidMapFragment()
+            basemapSource == BASEMAP_SOURCE_MAPBOX -> MapboxClassInstanceCreator.createMapboxMapFragment()
             else -> GoogleMapFragment()
         }
     }

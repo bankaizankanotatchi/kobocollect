@@ -197,7 +197,7 @@ public class GeoPointMapActivity extends LocalizedActivity {
 
         if (setClear || (intentReadOnly && featureId == -1)) {
             result = "";
-        } else if (isDragged || intentReadOnly || pointFromIntent) {
+        } else if (featureId != -1) {
             result = formatResult(map.getMarkerPoint(featureId));
         } else if (location != null) {
             result = formatResult(location);
@@ -270,7 +270,7 @@ public class GeoPointMapActivity extends LocalizedActivity {
                 // If the point is initially set from the intent, the "place marker"
                 // button, dragging, and long-pressing are all initially disabled.
                 // To enable them, the user must clear the marker and add a new one.
-                isPointLocked = true;
+                isPointLocked = false;
                 placeMarker(point);
                 placeMarkerButton.setEnabled(false);
 
@@ -365,7 +365,7 @@ public class GeoPointMapActivity extends LocalizedActivity {
     }
 
     public void onLongPress(MapPoint point) {
-        if (intentDraggable && !intentReadOnly && !isPointLocked) {
+        if (!intentReadOnly) {
             placeMarker(point);
             enableZoomButton(true);
             isDragged = true;
@@ -396,7 +396,7 @@ public class GeoPointMapActivity extends LocalizedActivity {
     /** Places the marker and enables the button to remove it. */
     private void placeMarker(@NonNull MapPoint point) {
         map.clearFeatures();
-        featureId = map.addMarker(new MarkerDescription(point, intentDraggable && !intentReadOnly && !isPointLocked, MapFragment.CENTER, new MarkerIconDescription(org.odk.collect.icons.R.drawable.ic_map_point)));
+        featureId = map.addMarker(new MarkerDescription(point, !intentReadOnly, MapFragment.CENTER, new MarkerIconDescription(org.odk.collect.icons.R.drawable.ic_map_point)));
         if (!intentReadOnly) {
             clearButton.setEnabled(true);
         }

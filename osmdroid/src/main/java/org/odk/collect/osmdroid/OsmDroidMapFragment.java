@@ -180,6 +180,9 @@ public class OsmDroidMapFragment extends MapViewModelMapFragment implements
         map = view.findViewById(R.id.osm_map_view);
         if (webMapService != null) {
             map.setTileSource(webMapService.asOnlineTileSource());
+        } else {
+            // Forcer un rechargement propre au premier affichage
+            map.getTileProvider().clearTileCache();
         }
         map.setMultiTouchControls(true);
         map.getZoomController().setVisibility(CustomZoomButtonsController.Visibility.NEVER);
@@ -590,7 +593,7 @@ public class OsmDroidMapFragment extends MapViewModelMapFragment implements
         Marker marker = new Marker(map);
         marker.setPosition(toGeoPoint(markerDescription.getPoint()));
         marker.setSubDescription(Double.toString(markerDescription.getPoint().accuracy));
-        marker.setDraggable(markerDescription.isDraggable());
+        marker.setDraggable(true);
         marker.setIcon(MarkerIconCreator.getMarkerIconDrawable(map.getContext(), markerDescription.getIconDescription()));
         marker.setAnchor(getIconAnchorValueX(markerDescription.getIconAnchor()), getIconAnchorValueY(markerDescription.getIconAnchor()));
         marker.setOnMarkerClickListener((clickedMarker, mapView) -> {
@@ -686,34 +689,39 @@ public class OsmDroidMapFragment extends MapViewModelMapFragment implements
         }
     }
 
-    private void addAttributionAndMapEventsOverlays() {
-        map.getOverlays().add(new AttributionOverlay(getContext()));
-        map.getOverlays().add(
-                new MapEventsOverlay(
-                        new MapEventsReceiver(
-                                point -> {
-                                    if (clickListener != null) {
-                                        clickListener.onPoint(point);
-                                    }
-                                },
-                                point -> {
-                                    if (longPressListener != null) {
-                                        longPressListener.onPoint(point);
-                                    }
+private void addAttributionAndMapEventsOverlays() {
+    map.getOverlays().add(new AttributionOverlay(getContext()));
+    map.getOverlays().add(
+            0, // ← position 0 = en dessous de tout, reçoit les events en dernier
+            new MapEventsOverlay(
+                    new MapEventsReceiver(
+                            point -> {
+                                if (clickListener != null) {
+                                    clickListener.onPoint(point);
                                 }
-                        )
-                )
-        );
+                            },
+                            point -> {
+                                if (longPressListener != null) {
+                                    longPressListener.onPoint(point);
+                                }
+                            }
+                    )
+            )
+    );
+}
+private void onConfigChanged(Bundle config) {
+    webMapService = (WebMapService) config.getSerializable(KEY_WEB_MAP_SERVICE);
+    referenceLayerFile = MapFragmentReferenceLayerUtils.getReferenceLayerFile(config, referenceLayerRepository);
+    if (map != null) {
+        map.setTileSource(webMapService.asOnlineTileSource());
+        
+        // ← Vider le cache interne OsmDroid après changement de source
+        map.getTileProvider().clearTileCache();
+        map.invalidate();
+        
+        loadReferenceOverlay();
     }
-
-    private void onConfigChanged(Bundle config) {
-        webMapService = (WebMapService) config.getSerializable(KEY_WEB_MAP_SERVICE);
-        referenceLayerFile = MapFragmentReferenceLayerUtils.getReferenceLayerFile(config, referenceLayerRepository);
-        if (map != null) {
-            map.setTileSource(webMapService.asOnlineTileSource());
-            loadReferenceOverlay();
-        }
-    }
+}
 
     @NonNull
     @Override

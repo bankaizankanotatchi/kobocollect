@@ -689,7 +689,7 @@ public class GoogleMapFragment extends MapViewModelMapFragment implements
     }
 
     private void onConfigChanged(Bundle config) {
-        mapType = config.getInt(KEY_MAP_TYPE, GoogleMap.MAP_TYPE_NORMAL);
+        mapType = config.getInt(KEY_MAP_TYPE, GoogleMap.MAP_TYPE_HYBRID);
         referenceLayerFile = MapFragmentReferenceLayerUtils.getReferenceLayerFile(config, referenceLayerRepository);
         if (map != null) {
             map.setMapType(mapType);

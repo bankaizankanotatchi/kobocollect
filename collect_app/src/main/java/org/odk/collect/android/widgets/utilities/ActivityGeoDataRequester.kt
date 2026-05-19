@@ -64,12 +64,12 @@ class ActivityGeoDataRequester(
 
                         it.putBoolean(EXTRA_RETAIN_MOCK_ACCURACY, getAllowMockAccuracy(prompt))
                         it.putBoolean(EXTRA_READ_ONLY, prompt.isReadOnly)
-                        it.putBoolean(EXTRA_DRAGGABLE_ONLY, hasPlacementMapAppearance(prompt))
+                        it.putBoolean(EXTRA_DRAGGABLE_ONLY, true)
                     }
 
                     val intent = Intent(
                         activity,
-                        if (isMapsAppearance(prompt)) GeoPointMapActivity::class.java else GeoPointActivity::class.java
+                        GeoPointMapActivity::class.java
                     ).also {
                         it.putExtras(bundle)
                     }

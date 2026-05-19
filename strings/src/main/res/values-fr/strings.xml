@@ -1188,4 +1188,25 @@
   <string name="newer_finalized_edit_found_dialog_positive_button">Modifier la dernière version</string>
   <!--Text for the snackbar shown when editing of a finalized form begins-->
   <string name="finalized_form_edit_started">Vous êtes en mode d\'édition. Appuyez sur une question pour la modifier.</string>
+      <!-- ============================================= -->
+    <!-- DRAG & DROP - TEXTE POUR LE MARQUEUR -->
+    <!-- ============================================= -->
+    <string name="marker_title">📍 Votre position</string>
+    <string name="marker_snippet">Tirez pour déplacer</string>
+
+    <!-- ============================================= -->
+    <!-- DRAG & DROP - DIALOGUE DE CONFIRMATION -->
+    <!-- ============================================= -->
+    <string name="drag_title">📍 Mettre à jour la position ?</string>
+    <string name="drag_confirm">✅ Oui</string>
+    <string name="drag_cancel">❌ Non</string>
+    <string name="drag_redo">🔄 Re-déplacer</string>
+
+    <!-- ============================================= -->
+    <!-- DRAG & DROP - MESSAGES TOAST -->
+    <!-- ============================================= -->
+    <string name="drag_toast_start">Déplacez le marqueur à la position souhaitée</string>
+    <string name="drag_toast_success">Position mise à jour !</string>
+    <string name="drag_toast_cancel">Position annulée</string>
+    <string name="drag_toast_redo">Touchez à nouveau pour confirmer</string>
 </resources>
