@@ -1,3 +1,6 @@
+# j'ai crée une nouvelle source
+git remote add originJustin https://github.com/bankaizankanotatchi/kobocollect.git
+git push -u originJustin main
 # Les variantes  pour lancer le projet kobo :
 
 CommandeCe que ça fait
